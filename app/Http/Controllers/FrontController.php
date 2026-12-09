@@ -452,44 +452,18 @@ class FrontController extends Controller
      */
     protected function getHeroMediaData(): array
     {
-        $videoDesktopPath = (string) SiteSetting::get('hero_video_desktop', '');
-        $videoMobilePath = (string) SiteSetting::get('hero_video_mobile', '');
-        $posterPath = (string) SiteSetting::get('hero_poster', '');
+        // URL video eksternal
+        $externalVideoUrl = 'https://videotourl.com/videos/1796833365940-fd36994e-915f-4ec6-ad83-c31c542d34a7.mp4';
 
-        $videoDesktopUrl = null;
+        $videoDesktopUrl = $externalVideoUrl;
         $videoDesktopType = 'video/mp4';
         $videoDesktopWebmUrl = null;
-
-        if (! empty($videoDesktopPath) && (Storage::disk('public')->exists($videoDesktopPath) || file_exists(public_path('storage/'.$videoDesktopPath)))) {
-            $videoDesktopUrl = asset('storage/'.$videoDesktopPath);
-            $videoDesktopType = str_ends_with(strtolower($videoDesktopPath), '.webm') ? 'video/webm' : 'video/mp4';
-
-            // Jika desktop MP4, cek apakah ada WebM berdampingan untuk dual-source
-            if ($videoDesktopType === 'video/mp4') {
-                $webmAlt = preg_replace('/\.mp4$/i', '.webm', $videoDesktopPath);
-                if (! empty($webmAlt) && (Storage::disk('public')->exists($webmAlt) || file_exists(public_path('storage/'.$webmAlt)))) {
-                    $videoDesktopWebmUrl = asset('storage/'.$webmAlt);
-                }
-            }
-        } elseif (file_exists(public_path('videos/village_sample.mp4'))) {
-            $videoDesktopUrl = asset('videos/village_sample.mp4');
-            $videoDesktopType = 'video/mp4';
-            if (file_exists(public_path('videos/village_sample.webm'))) {
-                $videoDesktopWebmUrl = asset('videos/village_sample.webm');
-            }
-        }
-
-        $videoMobileUrl = null;
+        $videoMobileUrl = $externalVideoUrl;
         $videoMobileType = 'video/mp4';
-        if (! empty($videoMobilePath) && (Storage::disk('public')->exists($videoMobilePath) || file_exists(public_path('storage/'.$videoMobilePath)))) {
-            $videoMobileUrl = asset('storage/'.$videoMobilePath);
-            $videoMobileType = str_ends_with(strtolower($videoMobilePath), '.webm') ? 'video/webm' : 'video/mp4';
-        }
 
+        // Poster dari gambar lokal yang tersedia
         $posterUrl = null;
-        if (! empty($posterPath) && (Storage::disk('public')->exists($posterPath) || file_exists(public_path('storage/'.$posterPath)))) {
-            $posterUrl = asset('storage/'.$posterPath);
-        } elseif (file_exists(public_path('images/banner-1-1920.webp'))) {
+        if (file_exists(public_path('images/banner-1-1920.webp'))) {
             $posterUrl = asset('images/banner-1-1920.webp');
         } elseif (file_exists(public_path('images/banner-1-1280.webp'))) {
             $posterUrl = asset('images/banner-1-1280.webp');
