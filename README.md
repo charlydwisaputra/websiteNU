@@ -1,104 +1,131 @@
-# 🏘️ Sistem Informasi Organisasi Desa
+# Website NU Ranting Kalisari
 
-Platform berbasis web yang dirancang untuk mengintegrasikan informasi dan aktivitas berbagai organisasi yang berada di lingkungan desa dalam satu sistem terpusat.
+Website resmi dan Sistem Informasi Manajemen (SIM) **Pengurus Ranting Nahdlatul Ulama (PRNU) Kalisari**, Cilongok. Menampilkan profil organisasi, warta kegiatan, galeri, dan ekosistem badan otonom (banom), dilengkapi panel admin untuk mengelola konten dan data keanggotaan.
 
-Website ini bertujuan untuk mempermudah masyarakat dalam memperoleh informasi mengenai organisasi desa, mengenal anggota, mengikuti kegiatan, serta mengetahui berbagai informasi dan berita terbaru.
+**Demo:** [website-nu-iota.vercel.app](https://website-nu-iota.vercel.app)
 
-## ✨ Fitur Utama
+![Laravel](https://img.shields.io/badge/Laravel-FF2D20?logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?logo=php&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
 
-- **Dashboard** — Menampilkan ringkasan informasi organisasi desa.
-- **Data Organisasi** — Menampilkan daftar organisasi yang berada di lingkungan desa.
-- **Data Anggota** — Menampilkan informasi anggota dari setiap organisasi.
-- **Berita & Informasi** — Menyediakan informasi dan berita terbaru seputar kegiatan organisasi.
-- **Manajemen Data** — Memungkinkan administrator mengelola data organisasi, anggota, dan berita.
-- **Autentikasi Pengguna** — Sistem login dan registrasi untuk pengelolaan akses pengguna.
+<!-- Ganti dengan tangkapan layar asli, simpan di docs/screenshots/ -->
+<!-- ![Beranda](docs/screenshots/beranda.png) -->
 
-## 🛠️ Teknologi yang Digunakan
+## Fitur
 
-- **Backend:** Laravel
-- **Frontend:** HTML, CSS, JavaScript
-- **Database:** MySQL / MariaDB
-- **Version Control:** Git & GitHub
+**Halaman publik**
+- **Beranda** dengan banner video (hero) dan ringkasan organisasi
+- **Tentang**: sejarah, visi, misi, kegiatan rutin, susunan pengurus, dan peta lokasi (Leaflet)
+- **Ekosistem**: profil badan otonom NU (Muslimat NU, Fatayat NU, GP Ansor, IPNU, IPPNU, PMII)
+- **Warta**: berita dan kabar kegiatan
+- **Galeri**: dokumentasi kegiatan
 
-## 📸 Preview
+**Panel admin**
+- Manajemen data anggota dan pengurus, termasuk kartu tanda anggota (KTA)
+- Manajemen warta, galeri, dan logo banom
+- Pengaturan situs, termasuk penggantian video dan poster hero tanpa mengubah kode
 
-> Screenshot tampilan website akan ditambahkan di bagian ini.
+## Teknologi
 
-## 🚀 Instalasi
+| Bagian | Teknologi |
+| --- | --- |
+| Backend | [Laravel](https://laravel.com) (PHP) |
+| Frontend | Blade, [Tailwind CSS](https://tailwindcss.com), [Vite](https://vitejs.dev) |
+| Peta | [Leaflet](https://leafletjs.com) |
+| Pengujian | PHPUnit |
+| Deployment | [Vercel](https://vercel.com) |
 
-Ikuti langkah-langkah berikut untuk menjalankan proyek secara lokal.
+## Prasyarat
 
-1. Clone repository:
+- PHP dan Composer (versi minimal sesuai `composer.json`)
+- Node.js dan npm
+- Database yang didukung Laravel (MySQL, PostgreSQL, atau SQLite)
 
-   ```bash
-   git clone https://github.com/USERNAME/NAMA-REPOSITORY.git
-   ```
+## Instalasi
 
-2. Masuk ke direktori proyek:
+```bash
+# 1. Clone repositori
+git clone https://github.com/charlydwisaputra/websiteNU.git
+cd websiteNU
 
-   ```bash
-   cd NAMA-REPOSITORY
-   ```
+# 2. Pasang dependensi
+composer install
+npm install
 
-3. Install dependency:
+# 3. Siapkan environment
+cp .env.example .env
+php artisan key:generate
+```
 
-   ```bash
-   composer install
-   npm install
-   ```
+Buka `.env`, lalu sesuaikan koneksi database (`DB_*`) dan `APP_URL`.
 
-4. Salin file konfigurasi:
+```bash
+# 4. Migrasi database (tambahkan --seed bila tersedia seeder)
+php artisan migrate
 
-   ```bash
-   cp .env.example .env
-   ```
+# 5. Tautkan storage agar unggahan (logo, foto, video) dapat diakses
+php artisan storage:link
 
-5. Generate application key:
+# 6. Jalankan aplikasi
+npm run dev
+php artisan serve
+```
 
-   ```bash
-   php artisan key:generate
-   ```
+Aplikasi berjalan di `http://localhost:8000`.
 
-6. Atur konfigurasi database pada file `.env`.
+Untuk build produksi:
 
-7. Jalankan migration:
+```bash
+npm run build
+```
 
-   ```bash
-   php artisan migrate
-   ```
+## Konfigurasi Konten
 
-8. Jalankan aplikasi:
+Teks halaman **Tentang** (deskripsi, sejarah, visi, misi, kegiatan rutin, koordinat peta) dikelola terpusat di:
 
-   ```bash
-   npm run dev
-   ```
+```
+config/organisasi.php
+```
 
-   ```bash
-   php artisan serve
-   ```
+Setelah mengubah file tersebut, bersihkan cache konfigurasi:
 
-9. Buka aplikasi melalui:
+```bash
+php artisan config:clear
+```
 
-   ```text
-   http://127.0.0.1:8000
-   ```
+Koordinat peta juga dapat diatur lewat `.env`:
 
-## 🎯 Tujuan Proyek
+```env
+ORGANISASI_LAT=-7.4218
+ORGANISASI_LNG=109.1608
+```
 
-Proyek ini dikembangkan sebagai upaya digitalisasi informasi organisasi desa agar pengelolaan informasi menjadi lebih terstruktur, transparan, dan mudah diakses oleh masyarakat.
+Panduan lengkap pengelolaan konten dan banner video ada di [docs/PANDUAN-ADMIN.md](docs/PANDUAN-ADMIN.md).
 
-## 📌 Status Pengembangan
+## Pengujian
 
-🟡 Dalam tahap pengembangan (*In Development*).
+```bash
+php artisan test
+```
 
-Fitur dan tampilan website dapat mengalami perubahan seiring proses pengembangan.
+## Struktur Proyek
 
-## 👨‍💻 Developer
+```
+app/         Logika aplikasi (model, controller, dll.)
+config/      Konfigurasi, termasuk organisasi.php
+database/    Migrasi dan seeder
+lang/        Berkas bahasa
+public/      Aset publik (gambar, video, brand)
+resources/   View Blade, CSS, JS
+routes/      Definisi rute
+tests/       Pengujian otomatis
+```
 
-Dikembangkan oleh **Charly**.
+## Kredit Media
 
----
+Atribusi, lisensi, dan sumber seluruh gambar, video, dan logo yang dipakai tercatat di [CREDITS.md](CREDITS.md). Lambang Nahdlatul Ulama dan logo banom digunakan hanya untuk representasi resmi organisasi sesuai pedoman NU dan tidak boleh diubah bentuknya.
 
-<p align="center">
-  Made with ❤️ for Digital Village Development
-</p>
+## Lisensi
+
+Kerangka kerja Laravel berlisensi [MIT](https://opensource.org/licenses/MIT). Aset brand NU dan media lain mengikuti ketentuan pada [CREDITS.md](CREDITS.md).
